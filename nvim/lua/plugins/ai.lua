@@ -35,15 +35,20 @@ return {
     vim.o.autoread = true -- Required for `opts.events.reload`
 
     -- Recommended/example keymaps
+    -- Primary toggle: <leader>o (works reliably in all terminals)
+    vim.keymap.set("n", "<leader>o", function()
+      require("opencode").toggle()
+    end, { desc = "Toggle opencode" })
     vim.keymap.set({ "n", "x" }, "<C-a>", function()
       require("opencode").ask("@this: ", { submit = true })
     end, { desc = "Ask opencode…" })
     vim.keymap.set({ "n", "x" }, "<C-x>", function()
       require("opencode").select()
     end, { desc = "Execute opencode action…" })
+    -- Keep Ctrl+. as fallback for terminals that support it
     vim.keymap.set({ "n", "t" }, "<C-.>", function()
       require("opencode").toggle()
-    end, { desc = "Toggle opencode" })
+    end, { desc = "Toggle opencode (fallback)" })
 
     vim.keymap.set({ "n", "x" }, "go", function()
       return require("opencode").operator("@this ")
